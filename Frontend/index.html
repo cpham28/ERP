@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi" ng-app="erpSmartApp">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ERP SMART | Quản trị doanh nghiệp</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="app/app.js"></script>
+</head>
+<body ng-controller="MainController as vm">
+  <div class="login-overlay" ng-if="!vm.isLoggedIn">
+    <div class="login-card">
+      <div class="brand-mark">S</div>
+      <h1>ERP SMART</h1>
+      <p class="muted">Hệ thống quản trị doanh nghiệp</p>
+      <label>Tên đăng nhập</label>
+      <input ng-model="vm.login.username" placeholder="Nhập tên đăng nhập">
+      <label>Mật khẩu</label>
+      <input type="password" ng-model="vm.login.password" placeholder="Nhập mật khẩu">
+      <button class="btn-primary full" ng-click="vm.demoLogin()">Vào bản xem trước</button>
+      <p class="hint">Bản xem trước giao diện – chưa kết nối xác thực thật.</p>
+    </div>
+  </div>
+
+  <div class="app-shell" ng-if="vm.isLoggedIn">
+    <aside class="sidebar" ng-class="{'collapsed':vm.sidebarCollapsed}">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div class="brand-text"><strong>ERP SMART</strong><small>Quản trị doanh nghiệp</small></div>
+        <button class="icon-btn sidebar-toggle" ng-click="vm.sidebarCollapsed=!vm.sidebarCollapsed">☰</button>
+      </div>
+      <nav>
+        <div class="nav-caption">TỔNG QUAN</div>
+        <a ng-class="{active:vm.page==='dashboard'}" ng-click="vm.go('dashboard')"><span>▦</span><b>Dashboard</b></a>
+        <div class="nav-caption">NGHIỆP VỤ</div>
+        <a ng-repeat="item in vm.menu" ng-class="{active:vm.page===item.key}" ng-click="vm.go(item.key)">
+          <span>{{item.icon}}</span><b>{{item.name}}</b>
+        </a>
+      </nav>
+      <div class="sidebar-user"><div class="avatar">AD</div><div class="user-meta"><b>Quản trị demo</b><small>Quản trị hệ thống</small></div></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="search"><span>⌕</span><input placeholder="Tìm kiếm toàn hệ thống..." ng-model="vm.searchText"></div>
+        <div class="top-actions"><button class="btn-primary" ng-click="vm.go('meal')">＋ Tạo nhanh</button><button class="icon-btn" title="Thông báo">♧</button><button class="icon-btn" ng-click="vm.logout()" title="Thoát">⇥</button></div>
+      </header>
+
+      <section class="content" ng-if="vm.page==='dashboard'">
+        <div class="page-heading"><div><h1>Tổng quan</h1><p>Chào mừng đến với ERP SMART</p></div><span class="date-chip">{{vm.today | date:'dd/MM/yyyy'}}</span></div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><span>Doanh thu tháng</span><strong>1.286.500.000 đ</strong><small class="positive">↑ 8,4% so với tháng trước</small></div>
+          <div class="kpi-card"><span>Đơn mua hàng</span><strong>128</strong><small>Trong tháng hiện tại</small></div>
+          <div class="kpi-card"><span>Công nợ cần thu</span><strong>286.400.000 đ</strong><small class="warning-text">Cần theo dõi</small></div>
+          <div class="kpi-card"><span>Tồn kho</span><strong>864.200.000 đ</strong><small>Giá trị minh họa</small></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><div><h2>Truy cập nhanh</h2><p>Các phân hệ chính của hệ thống</p></div></div>
+          <div class="quick-grid">
+            <button ng-repeat="item in vm.menu" ng-click="vm.go(item.key)" class="quick-item"><span>{{item.icon}}</span><b>{{item.name}}</b><small>Mở phân hệ</small></button>
+          </div>
+        </div>
+        <div class="notice"><b>Chế độ dữ liệu mẫu:</b> Các số liệu trên chỉ để dựng giao diện, chưa phản ánh dữ liệu doanh nghiệp.</div>
+      </section>
+
+      <section class="content" ng-if="vm.page==='meal'">
+        <div class="page-heading"><div><h1>Bảng kê cơm</h1><p>Quản lý suất ăn theo khách hàng, kỳ tháng và ca ăn</p></div><span class="status-pill">Bản nháp demo</span></div>
+        <div class="filter-panel">
+          <div class="field"><label>Khách hàng</label><select ng-model="vm.meal.customer" ng-options="c for c in vm.customers"></select></div>
+          <div class="field month-field"><label>Kỳ tháng</label><div class="month-control"><button ng-click="vm.changeMonth(-1)">‹</button><input type="month" ng-model="vm.meal.month" ng-change="vm.buildDays()"><button ng-click="vm.changeMonth(1)">›</button></div></div>
+          <button class="btn-outline" ng-click="vm.go('meal')">Chọn kỳ hiện tại</button>
+        </div>
+        <div class="summary-line"><span>{{vm.meal.customer}} · Kỳ {{vm.monthLabel()}}</span><strong>Tổng cộng {{vm.mealTotal | number:0}} đ <small>(gồm VAT 8%)</small></strong></div>
+        <div class="readonly-note">Đây là bảng minh họa chỉ đọc. Các ô số liệu bị khóa, chưa có chức năng ghi dữ liệu.</div>
+        <div class="table-wrap">
+          <table class="meal-table">
+            <thead>
+              <tr><th rowspan="2">Ngày</th><th colspan="3">Ca trưa</th><th colspan="3">Ca chiều</th><th rowspan="2">Tổng suất</th><th rowspan="2">Thành tiền</th><th rowspan="2">Ghi chú</th></tr>
+              <tr><th>Cơm trung</th><th>Cơm mặn</th><th>Cơm chay</th><th>Cơm trung</th><th>Cơm mặn</th><th>Cơm chay</th></tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="day in vm.days" ng-class="{'today-row':day.isToday}">
+                <td class="day-cell">{{day.label}}</td>
+                <td ng-repeat="n in day.values track by $index">{{n || '—'}}</td>
+                <td>{{day.total || '—'}}</td><td>{{day.amount ? (day.amount | number:0)+' đ' : '—'}}</td><td class="muted"> </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="footnote">Số lượng và đơn giá hiện là dữ liệu mẫu để hoàn thiện bố cục. Chưa có thao tác thêm, sửa, xóa hoặc gửi khách.</p>
+      </section>
+
+      <section class="content" ng-if="vm.page!=='dashboard' && vm.page!=='meal'">
+        <div class="page-heading"><div><h1>{{vm.pageName()}}</h1><p>Phân hệ khởi tạo của ERP SMART</p></div><span class="status-pill">Đang hoàn thiện</span></div>
+        <div class="empty-state"><div class="empty-icon">{{vm.pageIcon()}}</div><h2>{{vm.pageName()}}</h2><p>Khung giao diện đã được tạo. Chức năng chi tiết sẽ bổ sung sau khi chốt quy trình nghiệp vụ.</p><button class="btn-outline" ng-click="vm.go('dashboard')">Quay về Dashboard</button></div>
+      </section>
+      <footer>ERP SMART <span>•</span> Starter MVP <span>•</span> Dữ liệu minh họa</footer>
+    </main>
+  </div>
+</body>
+</html>

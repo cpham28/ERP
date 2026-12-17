@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{5D35A3B1-5E11-4C4C-9C1A-8A2C10D29A21}</ProjectGuid>
+    <OutputType>Library</OutputType><RootNamespace>ERPSmart.Api</RootNamespace><AssemblyName>ERPSmart.Api</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion><LangVersion>7.3</LangVersion>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <UseIISExpress>true</UseIISExpress><IISExpressSSLPort>44390</IISExpress>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Configuration"/>
+    <Reference Include="System.Web"/><Reference Include="System.Web.Http"/><Reference Include="System.Net.Http"/>
+    <Reference Include="System.Web.Http.WebHost"/><Reference Include="System.Data"/><Reference Include="System.Data.SqlClient"/>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Global.asax.cs"><DependentUpon>Global.asax</DependentUpon></Compile>
+    <Compile Include="App_Start\\WebApiConfig.cs"/><Compile Include="Controllers\\DashboardController.cs"/>
+    <Compile Include="Controllers\\MealRegisterController.cs"/><Compile Include="Models\\MealRegisterDto.cs"/>
+  </ItemGroup>
+  <ItemGroup><Content Include="Global.asax"/><Content Include="Web.config"/><Content Include="packages.config"/></ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\\Microsoft.CSharp.targets" />
+</Project>
